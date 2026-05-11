@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adem</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="content-wrapper">
+                <div class="title-section">
+                    <h1>Adem</h1>
+                    <p class="subtitle">Vind je natuurlijke ritme</p>
+                </div>
+
+                <div class="settings">
+                    <div class="setting-group">
+                        <label>Hoe voel je je?</label>
+                        <div class="pill-group">
+                            <button class="pill-btn mood-btn" data-val="1.0">Gespannen</button>
+                            <button class="pill-btn mood-btn active" data-val="0.5">Onrustig</button>
+                            <button class="pill-btn mood-btn" data-val="0.1">Rustig</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Sessieduur</label>
+                        <div class="pill-group">
+                            <button class="pill-btn duration-btn" data-val="1">1 min</button>
+                            <button class="pill-btn duration-btn active" data-val="3">3 min</button>
+                            <button class="pill-btn duration-btn" data-val="5">5 min</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Achtergrondgeluid</label>
+                        <div class="pill-group">
+                            <button class="pill-btn sound-btn active" data-val="ocean">Oceaan</button>
+                            <button class="pill-btn sound-btn" data-val="purr">Kat</button>
+                            <button class="pill-btn sound-btn" data-val="mute">Stil</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="action-btn">Start Oefening</button>
+            </div>
+        </div>
+
+        <!-- Exercise Screen -->
+        <div id="exercise-screen" class="screen">
+            <div class="exercise-header">
+                <button id="mute-toggle-btn" class="icon-btn" aria-label="Geluid aan/uit">
+                    <svg id="icon-unmuted" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="icon-muted" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <div class="progress-bar-container">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <button id="stop-btn" class="icon-btn" aria-label="Stop">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="breathing-container">
+                <div id="breathing-circle"></div>
+                <h2 id="instruction">Even landen...</h2>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen" class="screen">
+            <div class="content-wrapper">
+                <h1>Sessie Voltooid</h1>
+                <p class="subtitle" style="margin-bottom: 2.5rem;">Je hebt de tijd genomen om tot rust te komen.</p>
+                
+                <div class="settings">
+                    <div class="setting-group">
+                        <label>Hoe voel je je nu?</label>
+                        <div class="pill-group">
+                            <button class="pill-btn end-mood-btn" data-val="1.0">Gespannen</button>
+                            <button class="pill-btn end-mood-btn" data-val="0.5">Onrustig</button>
+                            <button class="pill-btn end-mood-btn active" data-val="0.1">Rustig</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="action-btn" style="margin-top: 1rem;">Klaar</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
